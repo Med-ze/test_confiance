@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Test de confiance en soi</title>
+
+<style>
+body{
+font-family:Arial;
+background:linear-gradient(to right,#6a11cb,#2575fc);
+padding:20px;
+}
+.container{
+background:white;
+max-width:900px;
+margin:auto;
+padding:20px;
+border-radius:15px;
+}
+h1{text-align:center;color:#2575fc;}
+.question{
+background:#eef2ff;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+}
+button{
+padding:12px 20px;
+margin-top:15px;
+border:none;
+border-radius:8px;
+background:#2575fc;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+button:hover{background:#1e5bd8;}
+#resultat{
+margin-top:15px;
+padding:15px;
+background:#dbeafe;
+border-radius:10px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Test : Quel est votre niveau de confiance en vous ?</h1>
+
+<form id="quiz"></form>
+
+<button onclick="calculer()">Voir mon résultat</button>
+<button onclick="exportCSV()">Exporter résultat</button>
+
+<div id="resultat"></div>
+
+</div>
+
+<script>
+let questions=[
+"Je ne sais pas saisir les opportunités professionnelles",
+"J’ai tendance à être trop exigeant(e) avec moi-même",
+"J’ai le sentiment de ne pas avoir réussi grand-chose dans ma vie",
+"Je me disperse trop, que ce soit dans mon travail ou dans le privé",
+"Lorsque la situation est compliquée, je fais comme les autres",
+"Quand je ne connais pas quelqu’un, je crois que je ne vais pas m’intéresser",
+"J’ai tendance à me vexer à la moindre remarque ou critique",
+"Après avoir pris une décision, il m’arrive de douter de son bien-fondé",
+"Quand je me lance dans un nouveau projet, j’ai peur d’échouer",
+"Si l’on me demande quelque chose, je ne sais pas dire non",
+"J’ai du mal à insister lorsque je veux obtenir quelque chose",
+"Je suis gêné(e) quand je reçois des félicitations appuyées",
+"Je me fixe des objectifs que je sais pourtant irréalisables",
+"J’ai l’impression que la chance est réservée aux autres",
+"J’ai du mal à me consacrer du temps, à prendre soin de moi"
+];
+
+let quiz=document.getElementById("quiz");
+
+questions.forEach((q,i)=>{
+quiz.innerHTML+=`
+<div class="question">
+${i+1}. ${q}<br>
+<input type="radio" name="q${i}" value="3"> Souvent
+<input type="radio" name="q${i}" value="2"> Parfois
+<input type="radio" name="q${i}" value="1"> Jamais
+</div>`;
+});
+
+let score=0;
+
+function calculer(){
+score=0;
+for(let i=0;i<questions.length;i++){
+let r=document.querySelector('input[name="q'+i+'"]:checked');
+if(!r){
+alert("Veuillez répondre à toutes les questions.");
+return;
+}
+score+=parseInt(r.value);
+}
+
+let niveau="";
+let interpretation="";
+
+if(score<=20){
+niveau="Faible";
+interpretation="Votre confiance en vous est insuffisante.";
+}
+else if(score<=35){
+niveau="Moyenne";
+interpretation="Votre confiance en vous est variable.";
+}
+else{
+niveau="Élevée";
+interpretation="Vous avez une bonne confiance en vous.";
+}
+
+document.getElementById("resultat").innerHTML=
+"Score total : "+score+"<br>Niveau : "+niveau+"<br>"+interpretation;
+}
+
+function exportCSV(){
+if(score==0){
+alert("Veuillez d'abord calculer votre résultat.");
+return;
+}
+let csv="Score,Niveau\n"+score+","+document.getElementById("resultat").innerText;
+let blob=new Blob([csv],{type:"text/csv"});
+let a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="resultat_test_confiance.csv";
+a.click();
+}
+</script>
+
+</body>
+</html>
